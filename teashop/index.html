@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chai & Charcha</title>
+  <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+
+  <header>
+    <b>☕ Chai &amp; Charcha</b>
+    <nav>
+      <button class="on" data-page="billing" onclick="showPage('billing')">Billing</button>
+      <button data-page="reports" onclick="showPage('reports')">Reports</button>
+      <button data-page="manage" onclick="showPage('manage')">Manage Menu</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE 1: BILLING -->
+    <section id="billing" class="page on">
+      <div>
+        <h1>Billing</h1>
+        <div id="tabs" class="tabs"></div>
+        <div id="menuGrid" class="grid"></div>
+      </div>
+      <aside class="card">
+        <h2>Current Bill</h2>
+        <div id="cartList"></div>
+        <h2 class="line">Total <span id="total">₹0</span></h2>
+        <div class="row">
+          <button class="btn main" onclick="payNow()">Pay Now</button>
+          <button class="btn" onclick="finishSale('Cash')">Cash Sale</button>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="showReceipt(draftBill(), 'UNPAID')">Print Bill</button>
+          <button class="btn" onclick="cart = {}; drawBilling()">Clear Cart</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PAGE 2: MONTHLY REPORT -->
+    <section id="reports" class="page">
+      <div class="line">
+        <h1>Monthly Sales Report</h1>
+        <input type="month" id="month" onchange="drawReport()">
+      </div>
+      <div id="stats" class="stats"></div>
+      <div class="charts">
+        <div class="card"><h2>Daily Sales</h2><div id="bars" class="bars"></div></div>
+        <div class="card"><h2>Item Share</h2><div id="donut" class="donut"></div><div id="legend" class="legend"></div></div>
+      </div>
+      <div class="card">
+        <div class="line"><h2>Transactions</h2><input id="search" placeholder="Search items..." oninput="drawReport()"></div>
+        <table>
+          <thead><tr><th>Time</th><th>Items</th><th>Payment</th><th>Total</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 3: MANAGE MENU -->
+    <section id="manage" class="page">
+      <div class="line">
+        <h1>Manage Menu</h1>
+        <button class="btn main" onclick="openForm()">+ Add Item</button>
+      </div>
+      <div id="manageGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- POP-UP: QR code -->
+  <dialog id="payDlg">
+    <h3 id="payText"></h3>
+    <img id="qr" alt="UPI QR code" width="220" height="220">
+    <div class="row">
+      <button class="btn" onclick="this.closest('dialog').close()">Cancel</button>
+      <button class="btn main" onclick="finishSale('UPI')">✓ Mark as Paid</button>
+    </div>
+  </dialog>
+
+  <!-- POP-UP: receipt -->
+  <dialog id="receiptDlg">
+    <div id="receipt" class="receipt"></div>
+    <div class="row noprint">
+      <button class="btn" onclick="this.closest('dialog').close()">Close</button>
+      <button class="btn main" onclick="window.print()">Print</button>
+    </div>
+  </dialog>
+
+  <!-- POP-UP: add / edit item -->
+  <dialog id="formDlg">
+    <form id="form" onsubmit="saveItem(event)">
+      <h3 id="formTitle"></h3>
+      <label>Name <input name="name" required></label>
+      <label>Category <select name="category"></select></label>
+      <label>Price (₹) <input name="price" type="number" min="1" required></label>
+      <label>Description <input name="description"></label>
+      <label>Photo <input type="file" accept="image/*" onchange="readPhoto(this.files[0])"></label>
+      <label><input name="inStock" type="checkbox" checked> In stock</label>
+      <div class="row">
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">Cancel</button>
+        <button class="btn main">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="appp.js"></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+/* =====================================================
+   style.css  –  Chai & Charcha
+
+   What is in this file (in order)
+   1. Colours           – change the whole look here
+   2. Basics            – reset, fonts, small helpers
+   3. Top bar           – logo and page links
+   4. Pages             – show one page at a time
+   5. Buttons
+   6. Menu cards        – the food items
+   7. Current bill      – the cart on the right
+   8. Monthly report    – numbers, bars, table
+   9. Pop-ups           – QR, receipt, add/edit form
+   10. Message          – small "toast" notice
+   11. Mobile screens
+   12. Printing         – only the receipt prints
+   ===================================================== */
+
+
+/* ---------- 1. COLOURS ---------- */
+:root {
+  --bg:    #faf6ef;   /* page background (cream)    */
+  --ink:   #2a1a12;   /* main text (dark brown)     */
+  --muted: #7a6a60;   /* light text (grey-brown)    */
+  --brand: #c0561f;   /* main colour (orange-brown) */
+  --line:  #eadfd2;   /* thin borders               */
+}
+
+
+/* ---------- 2. BASICS ---------- */
+
+/* Remove the default gaps, and make width include padding */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Make buttons and inputs use the page font */
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Text boxes and dropdowns */
+input,
+select {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Lighter text */
+small,
+.muted {
+  color: var(--muted);
+}
+
+/* White rounded box, used for the bill and the report boxes */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+/* Puts buttons side by side */
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* One line with something on the left and something on the right */
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+
+/* ---------- 3. TOP BAR ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;            /* moves the links down on small screens */
+  gap: 8px;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Links: Billing / Reports / Manage Menu */
+nav button,
+.tabs button {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;        /* very round = pill shape */
+  background: #fff;
+  color: var(--muted);
+}
+
+/* The page or tab that is open right now */
+nav button.on,
+.tabs button.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+
+/* ---------- 4. PAGES ---------- */
+main {
+  max-width: 1200px;
+  margin: auto;               /* centres the content */
+  padding: 20px;
+}
+
+/* All pages are hidden, only the one with class "on" shows */
+.page {
+  display: none;
+}
+
+.page.on {
+  display: block;
+}
+
+/* Billing page: menu on the left, bill on the right */
+#billing.on {
+  display: grid;
+  grid-template-columns: 1fr 360px;   /* left takes the rest, right is 360px */
+  gap: 20px;
+  align-items: start;
+}
+
+/* Category tabs: All / Hot / Cold / Quick Bites */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+
+/* ---------- 5. BUTTONS ---------- */
+
+/* Big buttons: Pay Now, Cash Sale, Save ... */
+.btn {
+  flex: 1;                    /* buttons in a row share the space equally */
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* The important button (orange) */
+.btn.main {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* Greyed out when the cart is empty */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Small buttons: − + in the bill, Edit / Delete, View */
+.line button,
+.item div button,
+td button {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+
+/* ---------- 6. MENU CARDS ---------- */
+
+/* As many cards per row as will fit (each at least 170px wide) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.item {
+  position: relative;         /* lets the number badge sit in the corner */
+  display: flex;
+  flex-direction: column;     /* photo on top, text below */
+  gap: 4px;
+  padding: 0 0 12px;
+  overflow: hidden;           /* keeps the photo inside the rounded corners */
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;        /* every photo gets the same shape */
+  object-fit: cover;          /* crops the photo instead of stretching it */
+}
+
+/* Everything except the photo gets a little space on the sides */
+.item > :not(img) {
+  padding: 0 12px;
+}
+
+.price {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* The small orange number showing how many are in the cart */
+.item .badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+/* Sold-out items are faded and can't be clicked */
+.item.out {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+
+/* ---------- 7. CURRENT BILL (CART) ---------- */
+aside {
+  position: sticky;           /* stays on screen while you scroll */
+  top: 16px;
+}
+
+aside .line {
+  border-bottom: 1px solid var(--line);
+}
+
+
+/* ---------- 8. MONTHLY REPORT ---------- */
+
+/* Four number boxes at the top */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+/* Bar chart (wide) and best sellers (narrow) side by side */
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* Bar chart area. Each bar's height is set by JavaScript */
+.bars {
+  display: flex;
+  align-items: flex-end;      /* bars grow upwards from the bottom */
+  gap: 8px;
+  height: 200px;
+  margin: 12px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  min-height: 2px;
+  background: var(--brand);
+  border-radius: 6px 6px 0 0; /* round the top corners only */
+}
+
+/* Day number under each bar */
+.bar small {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Transactions table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+
+/* ---------- 9. POP-UPS ---------- */
+dialog {
+  width: min(400px, 92vw);    /* 400px, but never wider than the screen */
+  padding: 20px;
+  border: 0;
+  border-radius: 16px;
+  text-align: center;
+}
+
+/* The dark layer behind a pop-up */
+dialog::backdrop {
+  background: rgba(40, 25, 15, 0.45);
+}
+
+dialog img {
+  display: block;
+  margin: 12px auto;
+}
+
+/* Add / Edit form */
+form {
+  text-align: left;
+}
+
+form label {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+form input:not([type=checkbox]),
+form select {
+  width: 100%;
+}
+
+/* Receipt: looks like a paper bill */
+.receipt {
+  text-align: left;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.receipt h3 {
+  text-align: center;
+}
+
+.receipt hr {
+  margin: 8px 0;
+  border: 0;
+  border-top: 1px dashed var(--line);
+}
+
+
+/* ---------- 10. MESSAGE (TOAST) ---------- */
+
+/* Hidden by default, sits in the bottom-right corner */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 12px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  opacity: 0;
+  transition: 0.25s;          /* fades in and out smoothly */
+  pointer-events: none;
+}
+
+/* JavaScript adds the class "on" to show it */
+.toast.on {
+  opacity: 1;
+}
+
+
+/* ---------- 11. MOBILE SCREENS ---------- */
+@media (max-width: 900px) {
+
+  /* Put everything in one column */
+  #billing.on,
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  /* The bill no longer sticks to the screen */
+  aside {
+    position: static;
+  }
+}
+
+
+/* ---------- 12. PRINTING ---------- */
+@media print {
+
+  /* Hide everything except the receipt */
+  header,
+  main,
+  .toast,
+  .noprint,
+  dialog:not(#receiptDlg) {
+    display: none !important;
+  }
+
+  #receiptDlg {
+    position: static;
+  }
+}
